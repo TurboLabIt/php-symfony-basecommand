@@ -2,7 +2,7 @@
 namespace App\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Helper\Table;
+use Symfony\Component\Console\Helper\ProgressBar;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -40,22 +40,22 @@ class ExampleCommand extends AbstractBaseCommand
     }
 
 
-    protected function execute(InputInterface $input, OutputInterface $output): int
+    protected function execute(InputInterface $input, OutputInterface $output) : int
     {
         parent::execute($input, $output);
         // 💡 see https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Command/AbstractBaseCommand.php
-        
-        
+
+
         $this->fxTitle("Doing things...");
         // ...
         $this->fxOK();
         // 💡 see other output functions here: https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Traits/BashFxDirectTrait.php
-        
-        
+
+
         // 💡 the **smallest** section of data-changing ops must be wrapped like this
         $this->fxTitle("Changing some data...");
         if( $this->isNotDryRun() ) {
-          
+
           // ...
           $this->fxInfo("Some minor detail you should know");
           $this->fxOK();
@@ -65,7 +65,7 @@ class ExampleCommand extends AbstractBaseCommand
         // 💡 the **smallest** section of email/message-sending ops must be wrapped like this
         $this->fxTitle("Sending the report to the manager...");
         if( $this->isSendingMessageAllowed() ) {
-          
+
           // ...
           $this->fxInfo("Some minor detail you should know");
           $this->fxOK();
@@ -73,21 +73,22 @@ class ExampleCommand extends AbstractBaseCommand
 
 
         // 💡 you can fail-exit the application like this
-        if('something\'s wrong') {
-          return $this->endWithError();
-        }
+        // (endWithError() always throws, so there is nothing to `return`)
+        //if( $somethingIsWrong ) {
+        //  $this->endWithError("Say here what went wrong");
+        //}
 
 
         // 💡 you can access your own option(s) like this
-        $myCustomAdditionalOpt = $this->getCliOptionstatic::CLI_OPT_....);
-        if($myCustomAdditionalOpt) {
-          // ...
-        }
+        //$myCustomAdditionalOpt = $this->getCliOption(static::CLI_OPT_MY_OPT);
+        //if($myCustomAdditionalOpt) {
+        //  // ...
+        //}
 
 
         // 💡 process data
         $this->fxTitle("Processing data...");
-        $arrData = []
+        $arrData = [];
         $this->processItems($arrData, [$this, 'processOne'], null, [$this, 'buildOnItemTitle']);
 
 
@@ -99,10 +100,11 @@ class ExampleCommand extends AbstractBaseCommand
     protected function buildOnItemTitle($key, $item) : string
     {
         //return "[$key] " . $item->getSomething() . " <" . $item->getSomethingElse() . ">";
+        return "[$key]";
     }
-    
 
-    protected function sendOne(int $key, $item) : void
+
+    protected function processOne($key, $item, string $title) : void
     {
         //...
     }

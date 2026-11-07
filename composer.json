@@ -35,6 +35,11 @@
     "config": {
         "allow-plugins": {
             "pestphp/pest-plugin": false
+        },
+        "policy": {
+            "cooldown": {
+                "period": "5 days"
+            }
         }
     }
 }

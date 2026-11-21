@@ -2,6 +2,7 @@
 namespace TurboLabIt\BaseCommand\Service;
 
 use DateTime;
+use DateTimeInterface;
 use DateTimeZone;
 
 
@@ -78,7 +79,7 @@ class DateMagician
     }
 
 
-    public function intlFormat(DateTime $dateTime, string $icuFormat) : string
+    public function intlFormat(DateTimeInterface $dateTime, string $icuFormat) : string
     {
         $timezone = $dateTime->getTimeZone()->getName();
 
@@ -90,7 +91,7 @@ class DateMagician
     }
 
 
-    public function isHoliday(DateTime $date) : bool
+    public function isHoliday(DateTimeInterface $date) : bool
     {
         $easter = DateTime::createFromFormat('U', easter_date($date->format('Y')));
         $easter->setTimezone(new DateTimeZone('Europe/Rome'));

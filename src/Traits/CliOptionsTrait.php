@@ -69,7 +69,7 @@ trait CliOptionsTrait
         }
 
         if( $this->allowBlockMessagesOpt ) {
-            $this->addOption(Options::CLI_OPT_BLOCK_MESSAGES, null, InputOption::VALUE_NONE, 'Don\t send any emails or messages');
+            $this->addOption(Options::CLI_OPT_BLOCK_MESSAGES, null, InputOption::VALUE_NONE, 'Don\'t send any emails or messages');
         }
 
         if( $this->allowSendMessagesOpt ) {

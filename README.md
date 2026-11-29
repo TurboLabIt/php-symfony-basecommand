@@ -81,16 +81,15 @@ You can now use this template to build your own CLI app.
 namespace App\Command;
 
 use TurboLabIt\BaseCommand\Command\AbstractBaseCommand;
+use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Attribute\Option;
 
 
 #[AsCommand(name: 'MyCommand')]
 class MyCommand extends AbstractBaseCommand
 {
-    // 💡 define your own specific --option(s)
+    // 💡 define your own specific --option(s): a constant keeps the name when the parameter is renamed
     const CLI_OPT_MY_OPT = "my-opt";
 
     // 💡 set your `$allow` options: https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Traits/CliOptionsTrait.php
@@ -110,18 +109,13 @@ class MyCommand extends AbstractBaseCommand
     }
 
 
-    protected function configure() : void
+    // 💡 your own argument(s) and option(s) are parameters of __invoke() (Symfony 7.3+), next to the standard ones above
+    public function __invoke(
+        #[Argument('Text description')] string $myArg,
+        #[Option('Text description', self::CLI_OPT_MY_OPT)] bool $myOpt = false
+    ) : int
     {
-        parent::configure();
-        // 💡 add your own specific option(s)
-        $this->addOption(static::CLI_OPT_MY_OPT, null, InputOption::VALUE_NONE, 'Text description');
-    }
-
-
-    protected function execute(InputInterface $input, OutputInterface $output): int
-    {
-        parent::execute($input, $output);
-        // 💡 see https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Command/AbstractBaseCommand.php
+        // 💡 the command has already started: see https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Command/AbstractBaseCommand.php
         
         
         $this->fxTitle("Doing things...");
@@ -156,7 +150,7 @@ class MyCommand extends AbstractBaseCommand
           $id = $item->getId();
           
           // 💡 use a guard clause to exclude IDs
-          if ( !$this->isIdFilterMatch() ){
+          if( !$this->isIdFilterMatch($id) ) {
             continue;
           }
           
@@ -164,15 +158,14 @@ class MyCommand extends AbstractBaseCommand
         }
 
 
-        // 💡 you can fail-exit the application like this
-        if('something\'s wrong') {
-          return $this->endWithError();
+        // 💡 you can fail-exit the application like this (endWithError() always throws: nothing to `return`)
+        if( $somethingIsWrong ) {
+          $this->endWithError("Say here what went wrong");
         }
 
 
-        // 💡 you can access your own option(s) like this
-        $myCustomAdditionalOpt = $this->getCliOptionstatic::CLI_OPT_....);
-        if($myCustomAdditionalOpt) {
+        // 💡 your own argument(s) and option(s) are the parameters of __invoke()
+        if($myOpt) {
           // ...
         }
 
@@ -183,6 +176,10 @@ class MyCommand extends AbstractBaseCommand
 }
 
 ````
+
+💡 A command can also override `execute()`, as before Symfony 7.3: it must call `parent::execute($input, $output);` first
+and add its own options in `configure()`, after `parent::configure();`. A command with an `execute()` of its own runs it,
+even if it has an `__invoke()` too.
 
 
 ## 🧪 Test it

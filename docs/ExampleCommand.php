@@ -2,10 +2,8 @@
 namespace App\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Helper\ProgressBar;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
 use TurboLabIt\BaseCommand\Command\AbstractBaseCommand;
 
 
@@ -32,18 +30,13 @@ class ExampleCommand extends AbstractBaseCommand
     }
 
 
-    protected function configure() : void
+    // 💡 your own argument(s) and option(s) are parameters of __invoke() (Symfony 7.3+), next to the standard ones above:
+    //    #[Argument('Text description')] string $myArg, #[Option('Text description', self::CLI_OPT_MY_OPT)] bool $myOpt = false
+    // 💡 or override execute(), as before Symfony 7.3: call `parent::execute($input, $output);` first, and add your own
+    //    option(s) in configure(), after `parent::configure();`
+    public function __invoke(/*#[Option('Text description', self::CLI_OPT_MY_OPT)] bool $myOpt = false*/) : int
     {
-        parent::configure();
-        // 💡 add your own specific option(s)
-        //$this->addOption(static::CLI_OPT_MY_OPT, null, InputOption::VALUE_NONE, 'Text description');
-    }
-
-
-    protected function execute(InputInterface $input, OutputInterface $output) : int
-    {
-        parent::execute($input, $output);
-        // 💡 see https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Command/AbstractBaseCommand.php
+        // 💡 the command has already started: see https://github.com/TurboLabIt/php-symfony-basecommand/blob/main/src/Command/AbstractBaseCommand.php
 
 
         $this->fxTitle("Doing things...");
@@ -79,9 +72,8 @@ class ExampleCommand extends AbstractBaseCommand
         //}
 
 
-        // 💡 you can access your own option(s) like this
-        //$myCustomAdditionalOpt = $this->getCliOption(static::CLI_OPT_MY_OPT);
-        //if($myCustomAdditionalOpt) {
+        // 💡 your own option(s) are the parameters of __invoke()
+        //if($myOpt) {
         //  // ...
         //}
 

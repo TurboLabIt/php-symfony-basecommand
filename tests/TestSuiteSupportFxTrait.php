@@ -17,7 +17,7 @@ trait TestSuiteSupportFxTrait
     }
 
 
-    protected function runCommand(BaseCommandTestInstance $cmd = null, array $arrCmdArguments = [], bool $assertCmdSuccess = true) : int
+    protected function runCommand(?BaseCommandTestInstance $cmd = null, array $arrCmdArguments = [], bool $assertCmdSuccess = true) : int
     {
         if( empty($cmd) ) {
             $cmd = $this->getCommandInstance();

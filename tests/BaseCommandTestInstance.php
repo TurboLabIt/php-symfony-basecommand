@@ -1,6 +1,7 @@
 <?php declare(strict_types=1);
 namespace TurboLabIt\BaseCommand\tests;
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -27,13 +28,15 @@ class BaseCommandTestInstance extends AbstractBaseCommand
     const FILE_ID_LIMIT             = 'file-id-limit_';
 
 
-    protected function configure()
+    #[\Override]
+    protected function configure() : void
     {
         parent::configure();
         $this->addOption(static::CLI_OPT_TRIGGER_ERROR, null, InputOption::VALUE_NONE, 'Trigger an error (for testing)');
     }
 
 
+    #[\Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         parent::execute($input, $output);

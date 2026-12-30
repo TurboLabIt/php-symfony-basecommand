@@ -52,7 +52,7 @@ class InvokableCommandTest extends TestCase
 
     public function testAnInvokableCommandStillRefusesAMissingArgument() : void
     {
-        $this->expectExceptionMessage('Not enough arguments (missing: "name")');
+        $this->expectExceptionMessageIsOrContains('Not enough arguments (missing: "name")');
         $this->runCommand(new InvokableTestCommand(), []);
     }
 

@@ -36,7 +36,7 @@ trait CsvHandlerTrait
             $this->fxInfo("This may take a while...");
         }
 
-        $csvFile = \League\Csv\Reader::createFromPath($csvFilePath);
+        $csvFile = \League\Csv\Reader::from($csvFilePath);
         $csvFile->setDelimiter($delimiter);
         $csvFile->setHeaderOffset($headerOffset);
 
@@ -59,7 +59,7 @@ trait CsvHandlerTrait
             $this->fxInfo("📑 Writing CSV ##" . $csvFilePath . "##");
         }
 
-        $csv = \League\Csv\Writer::createFromPath($csvFilePath, 'w+');
+        $csv = \League\Csv\Writer::from($csvFilePath, 'w+');
         $csv->setDelimiter($delimiter);
         $csv->insertAll($arrDataToWrite);
 

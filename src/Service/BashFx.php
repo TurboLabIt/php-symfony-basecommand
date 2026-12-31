@@ -177,6 +177,10 @@ class BashFx
             ];
         }
 
+        if( empty($arrTableContent) ) {
+            return $this->fxInfo("The directory is empty");
+        }
+
         // TODO implement others order by (based on $orderBy)
 
         usort($arrTableContent, function(array $item1, array $item2) {

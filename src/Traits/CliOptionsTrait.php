@@ -227,6 +227,10 @@ trait CliOptionsTrait
 
     protected function isDownloadAllowed(bool $silent = false) : bool
     {
+        if( !$this->allowNoDownloadOpt ) {
+            return true;
+        }
+
         $isDownloadBlocked = $this->getCliOption(Options::CLI_OPT_NO_DOWNLOAD);
 
         if( $isDownloadBlocked && !$silent ) {

@@ -76,10 +76,6 @@ trait SpreadsheetTrait
         // show the report sheet by default
         $spreadsheet->setActiveSheetIndex(0);
 
-        if( !empty($varFilePath) ) {
-            return $this->saveSpreadsheet($spreadsheet, $varFilePath);
-        }
-
         return $spreadsheet;
     }
 

@@ -3,7 +3,6 @@ namespace App\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
-use Symfony\Component\Console\Helper\ProgressBar;
 use TurboLabIt\BaseCommand\Command\AbstractBaseCommand;
 
 

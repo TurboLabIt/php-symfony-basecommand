@@ -14,6 +14,7 @@ class DateMagicianTest extends TestCase
     protected DateMagician $o;
 
 
+    #[\Override]
     protected function setUp() : void
     {
         $this->o = new DateMagician();

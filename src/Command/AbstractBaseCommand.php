@@ -7,7 +7,6 @@ namespace TurboLabIt\BaseCommand\Command;
 
 use ReflectionMethod;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use TurboLabIt\BaseCommand\Service\DateMagician;
 use TurboLabIt\BaseCommand\Service\Mailer;
 use TurboLabIt\BaseCommand\Traits\BashFxDirectTrait;

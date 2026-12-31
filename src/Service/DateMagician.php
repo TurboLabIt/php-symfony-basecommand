@@ -26,7 +26,7 @@ class DateMagician
     const INTL_FORMAT_MONTH             = 'MMMM';
 
     // 2025-09-04 10:44
-    const INTL_FORMAT_YEAR_MONTH_TIME   = 'yyyy-mm-dd hh:mm';
+    const INTL_FORMAT_YEAR_MONTH_TIME   = 'yyyy-MM-dd HH:mm';
 
 
     public static string $locale    = 'it_IT';

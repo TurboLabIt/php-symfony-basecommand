@@ -17,6 +17,7 @@ class ItemStringifyTest extends TestCase
     protected ItemStringify $o;
 
 
+    #[\Override]
     protected function setUp() : void
     {
         $this->o = new ItemStringify( new AsciiSlugger() );

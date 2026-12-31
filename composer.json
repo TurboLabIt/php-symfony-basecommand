@@ -25,6 +25,13 @@
         "league/html-to-markdown": "@stable",
         "turbolabit/php-traits": "dev-main"
     },
+    "suggest": {
+        "ext-calendar": "For DateMagician::isHoliday()",
+        "ext-intl": "For DateMagician::intlFormat()",
+        "phpoffice/phpspreadsheet": "For the spreadsheets built by SpreadsheetTrait",
+        "symfony/mailer": "For the Mailer service, with symfony/twig-bridge",
+        "symfony/twig-bridge": "For the Mailer service, with symfony/mailer"
+    },
     "require-dev": {
         "phpunit/phpunit": "@stable",
         "symfony/dependency-injection": "@stable",

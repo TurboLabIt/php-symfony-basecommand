@@ -87,6 +87,9 @@ class Mailer
         /**
          * 💡 To generate the URLs, make sure DEFAULT_URI is set in .env:
          *      DEFAULT_URI=www.example.com
+         *
+         * 💡 The text version of the email is made from the HTML by Symfony (BodyRenderer), with league/html-to-markdown:
+         *      no code names it here, but composer.json requires it for this
          */
 
         $this->email

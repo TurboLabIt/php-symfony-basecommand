@@ -42,7 +42,7 @@ trait HeaderFooterTrait
 
     protected function addToReport($key, $newValue) : bool
     {
-        if( in_array($newValue, $this->arrReport[$key]) ) {
+        if( in_array($newValue, $this->arrReport[$key] ?? []) ) {
             return false;
         }
 

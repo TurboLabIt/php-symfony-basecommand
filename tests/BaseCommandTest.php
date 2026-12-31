@@ -10,6 +10,7 @@ class BaseCommandTest extends TestCase
 {
     use TestSuiteSupportFxTrait;
 
+    #[\Override]
     protected function setUp() : void
     {
         $this->deleteDirectory( $this->getTempWorkingDirPath() );
